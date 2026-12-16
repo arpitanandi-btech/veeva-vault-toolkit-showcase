@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo · Access Review</title>
+<link rel="stylesheet" href="../assets/core.css"><style>
+.demo-banner{background:#fff8d6;border:1px solid #f0c400;border-radius:8px;padding:8px 12px;margin:0 0 16px;font-size:13px;color:#3a3a3a}
+.demo-banner a{margin-left:8px;color:#111;font-weight:600}
+</style>
+<link rel="icon" href="../../favicon.svg">
+<style>:root{--accent:#b7791f}</style>
+</head>
+<body>
+<aside class="side">
+  <div class="brand">
+    <div class="logo">AN</div>
+    <div><div class="pname">Access Review</div><div class="ptag">Periodic user access review</div></div>
+  </div>
+  <nav>
+    <button class="tab" data-tab="connect">Connect</button>
+    <button class='tab' data-tab='review'>Access Review</button>
+    <div class="navsep"></div>
+    <button class="tab" data-tab="training">Release Training</button>
+    <button class="tab" data-tab="auditlog">Tool Audit Log</button>
+    
+  </nav>
+  <div class="conn" id="connBadge"><span class="dot"></span><span id="connText">Not connected</span></div>
+  <div class="ver">Vault Toolkit · Arpita Nandi 1.2.0</div>
+</aside>
+
+<main>
+  <section class="panel" id="tab-connect">
+    <h1>Connect to Vault</h1>
+    <p class="muted">Credentials go straight to your vault's <code>/api/{version}/auth</code> endpoint. The password is never stored; only the session ID is held in memory while this tool runs.</p>
+    <div class="card narrow">
+      <label>Vault URL<input id="c_url" placeholder="https://yourcompany-dev.veevavault.com"></label>
+      <div class="seg" id="c_mode">
+        <button class="on" data-v="password">User name &amp; password</button>
+        <button data-v="token">API access token</button>
+      </div>
+      <div id="c_pw">
+        <label>User name<input id="c_user" autocomplete="username" placeholder="firstname.lastname@company.com"></label>
+        <label>Password<input id="c_pass" type="password" autocomplete="current-password"></label>
+      </div>
+      <div id="c_tok" hidden><label>API access token / session ID<input id="c_token" type="password" placeholder="veeva-vault-..."></label></div>
+      <details><summary>Advanced</summary>
+        <label>API version<input id="c_ver" value="v26.2"></label>
+        <label class="chk"><input type="checkbox" id="c_insecure"> Skip TLS certificate check (test servers only)</label>
+      </details>
+      <div class="row"><button class="primary" id="c_go">Connect</button><button id="c_out" class="ghost" hidden>Disconnect</button></div>
+      <div id="c_info" class="info"></div>
+    </div>
+    <div class="card narrow tip"><b>Tip:</b> Use a dedicated read-only integration user with API access. Every product in the suite only <i>reads</i> from Vault.</div>
+  </section>
+
+  <section class='panel' id='tab-review'>
+<h1>Periodic User Access Review</h1>
+<p class="muted">Pulls every user, security profile, group and login date from the connected vault, flags risks and unused licenses, and lets reviewers record decisions and sign off.</p>
+<div class="card"><div class="row">
+<label style="flex:1">Review name<input id="ar_name" placeholder="Q4 2026 access review - QualityDocs PROD"></label>
+<label>Inactive after (days)<input id="ar_days" type="number" value="90" style="width:110px"></label></div>
+<div class="row"><label style="flex:1">Privileged security profiles (comma separated)<input id="ar_priv" value="system_admin__v, vault_owner__v, business_admin__v, admin_full__c"></label>
+<label style="flex:1">Company e-mail domains (comma separated)<input id="ar_dom" placeholder="company.com, company.de"></label></div>
+<label class="chk"><input type="checkbox" id="ar_perm"> Include effective object permissions for privileged and flagged users (slower)</label>
+<button class="primary" id="ar_go">Start review</button><pre class="log" id="ar_log" hidden></pre></div>
+<div class="card"><h3>Reviews</h3><div id="ar_list"></div></div>
+<div id="ar_out"></div></section>
+
+  <section class="panel" id="tab-training">
+    <h1>Release Training</h1>
+    <p class="muted" id="t_help"></p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Train a new release</h3>
+        <div class="seg" id="t_kind">
+          <button class="on" data-v="technical">Technical release (Veeva)</button>
+          <button data-v="business">Business release (ours)</button>
+        </div>
+        <label>Release label<input id="t_label" placeholder="26R3"></label>
+        <div id="t_tech">
+          <label>Release notes / RIA URLs (one per line)<textarea id="t_urls" rows="3" placeholder="https://rn.veevavault.help/en/gr/..."></textarea></label>
+          <label>…or paste release notes text<textarea id="t_text" rows="5"></textarea></label>
+        </div>
+        <div id="t_bus" hidden>
+          <div class="row2"><label>Deployment window start<input id="t_ws" type="datetime-local"></label>
+          <label>Deployment window end<input id="t_we" type="datetime-local"></label></div>
+          <label>Change list (CSV with id,title,description, or one change per line)<textarea id="t_changes" rows="6" placeholder="QD-101: New SOP document type with periodic review&#10;QD-102: Add QA approval step to Change Control workflow"></textarea></label>
+        </div>
+        <label>Files (.html, .txt, .md, .csv, .xlsx RIA)<input id="t_files" type="file" multiple></label>
+        <label class="chk"><input type="checkbox" id="t_snap" checked> Take a configuration snapshot of the connected vault</label>
+        <label>Snapshot scope<select id="t_scope"><option value="all">All objects (complete)</option><option value="custom">Custom objects only (faster)</option><option value="none">Components only (fastest)</option></select></label>
+        <label>Notes<input id="t_notes" placeholder="Optional"></label>
+        <button class="primary" id="t_go">Train</button>
+        <pre class="log" id="t_log" hidden></pre>
+      </div>
+      <div class="card">
+        <h3>Trained releases</h3>
+        <div id="t_list" class="muted">Loading…</div>
+        <div id="t_detail"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-auditlog">
+    <h1>Tool Audit Log</h1>
+    <p class="muted">Every connection, run, export, training and sign-off in this tool. Entries are hash-chained so any edit to the log file is detected.</p>
+    <div id="a_integrity"></div>
+    <div id="a_table"></div>
+  </section>
+
+  <section class="panel" id="tab-settings">
+    <h1>Settings</h1>
+    <div class="card narrow">
+      <h3>AI provider</h3>
+      <p class="muted">Choose <b>None</b> to generate with built-in rules only, so no data leaves this computer. A local OpenAI-compatible model server also keeps data on-premises.</p>
+      <label>Provider<select id="s_provider"><option value="none">None (rule-based, offline)</option><option value="anthropic">Anthropic Claude</option><option value="openai">OpenAI-compatible (OpenAI, Azure, local server)</option><option value="vaultai">Vault AI (the customer's own vault - no external LLM)</option></select></label>
+      <div id="s_vaultai" hidden>
+        <p class="muted">Uses the TestGen custom agent configured in the connected vault (see SETUP_VAULT_AI.md). The model is whatever the vault's Vault AI Settings use.</p>
+        <div class="row2"><label>Agent name<input id="s_va_agent" placeholder="testgen_agent__c"></label><label>Action name<input id="s_va_action" placeholder="generate_test_scripts__c"></label></div>
+        <div class="row2"><label>Mode<select id="s_va_mode"><option value="record">Request record (recommended, full audit trail in Vault)</option><option value="chat">Chat message (no request object)</option></select></label>
+        <label>Request object<input id="s_va_object" placeholder="testgen_request__c"></label></div>
+      </div>
+      <div id="s_ext"><label>Model<input id="s_model" placeholder="claude-sonnet-5-5 / gpt-4o / llama3"></label>
+      <label>Base URL (optional)<input id="s_base" placeholder="https://api.anthropic.com or http://localhost:11434/v1"></label>
+      <label>API key<input id="s_key" type="password" placeholder="leave empty to use environment variable"></label></div>
+      <div class="row"><button class="primary" id="s_save">Save</button><button id="s_check">Check setup</button></div>
+      <div id="s_checkout" class="info"></div>
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="data.js"></script>
+<script src="../assets/demo-shim.js"></script>
+<script src="../assets/core.js"></script>
+<script>
+
+async function loadAR() {
+  const l = await api("/api/ar/reviews");
+  table($("#ar_list"), ["Name", "Vault", "Started", "Users", "Flagged", "Decided", "Status", ""],
+    l.reviews.map(r => [r.name, r.vault, r.created, r.users, r.flagged, `${r.decided}/${r.users}`, r.signed ? pill("signed", "ok") : pill("open", "warn"), `<button class="small" data-open="${esc(r.id)}">Open</button>`]),
+    {html: [6, 7], filter: false, empty: "No reviews yet."});
+  $$("[data-open]").forEach(b => b.onclick = () => guard(b, () => openAR(b.dataset.open)));
+}
+Kit.onTab.review = () => loadAR().catch(e => toast(e.message, true));
+$("#ar_go").onclick = e => guard(e.target, async () => {
+  if (!requireConn()) return;
+  const r = await runJob("/api/ar/run", {name: $("#ar_name").value, inactive_days: +$("#ar_days").value, privileged: $("#ar_priv").value,
+    domains: $("#ar_dom").value, permissions: $("#ar_perm").checked}, $("#ar_log"));
+  await loadAR(); openAR(r.id);
+});
+async function openAR(id) {
+  const r = await api(`/api/ar/review/${id}`), s = r.stats;
+  $("#ar_out").innerHTML = `<div class="card"><h3>${esc(r.name)}</h3><div id="ark"></div><div class="flex"><div id="arc1"></div><div id="arc2"></div></div>
+   <div id="arrel"></div><div class="row" style="margin:10px 0">
+   <button data-bulk="Keep">Mark all unflagged as Keep</button><button class="primary" id="ar_rep">Build report</button><span id="ar_links"></span></div><div id="art"></div>
+   <div class="card narrow"><h3>Sign-off</h3>${r.signatures.map(x => `<p>${pill(x.meaning, "ok")} ${esc(x.user)} · ${esc(x.timestamp)}${x.record_hash ? ` · <span class="muted">record hash ${esc(x.record_hash.slice(0, 16))}…</span>` : ""}</p>`).join("")}
+   <label>Meaning<select id="ar_mean"><option>Reviewed</option><option>Approved</option><option>QA Approved</option></select></label>
+   <label>Re-enter your Vault password to sign<input id="ar_pw" type="password"></label><button class="primary" id="ar_sign">Sign</button> <span id="ar_signinfo" class="muted"></span></div></div>`;
+  kpis($("#ark"), [[s.users, "Users"], [s.active, "Active"], [s.flagged, "Flagged", s.flagged ? "warn" : "ok"], [s.privileged, "Privileged", "warn"], [s.inactive, "Inactive (licence savings)", s.inactive ? "bad" : "ok"], [s.never, "Never logged in", s.never ? "warn" : ""], [s.changes, "Changed since last review", ""]]);
+  barChart($("#arc1"), Object.entries(s.by_profile).sort((a, b) => b[1] - a[1]), "Users by security profile");
+  barChart($("#arc2"), Object.entries(s.by_flag).sort((a, b) => b[1] - a[1]), "Findings");
+  if (r.release_items.length) { $("#arrel").innerHTML = `<p><b>Access-related Veeva release changes in scope:</b></p><div class="chips">${r.release_items.map(i => `<span title="${esc(i.description)}">${esc(i.release)}: ${esc(i.title)}</span>`).join("")}</div>`; }
+  const locked = r.signatures.length > 0, dis = locked ? "disabled" : "";
+  const opts = ["", "Keep", "Remove access", "Change profile", "Disable user", "Investigate"];
+  const SEL = new Set();
+  if (locked) { $("[data-bulk]").remove(); $("#art").insertAdjacentHTML("beforebegin", `<p>${pill("locked", "ok")} This review is signed. Decisions can no longer be changed; further approvals (for example QA) can still sign. To change decisions, start a new review.</p>`); }
+  else $("#art").insertAdjacentHTML("beforebegin", `<div class="card" style="padding:10px 14px;margin:8px 0" id="ar_bulkbar"><div class="row">
+     <b style="align-self:center"><span id="ar_selcount">0</span> selected</b>
+     <label>Decision for selected<select id="ar_bdec">${opts.slice(1).map(o => `<option>${o}</option>`).join("")}</select></label>
+     <label style="flex:1">Comment for selected (optional)<input id="ar_bcom" placeholder="e.g. confirmed by line manager"></label>
+     <button class="primary" id="ar_bapply">Apply to selected</button><button id="ar_bclear">Clear selection</button></div>
+     <p class="muted" style="margin:6px 0 0">Tip: type in the filter box (e.g. "Inactive") and tick the header box to select all matching users.</p></div>`);
+  const fmtLogin = u => u.last_login ? u.last_login.slice(0, 10) + (u.days_since_login != null ? ` (${u.days_since_login}d)` : "") : "never";
+  const rowsFn = () => r.users.map(u => [
+      locked ? "" : `<input type="checkbox" data-sel="${u.id}" ${SEL.has(String(u.id)) ? "checked" : ""}>`,
+      esc(u.username), esc(u.name), esc(u.profile), esc(u.groups.join(", ")), esc(u.license), esc(fmtLogin(u)),
+      u.flags.map(f => pill(f, /Privileged|Inactive|External|Disabled/.test(f) ? "warn" : "info")).join(" ") + (u.permissions ? `<br><span class="muted">${esc(u.permissions)}</span>` : ""),
+      esc(u.explained || ""), `<select data-u="${u.id}" ${dis}>${opts.map(o => `<option ${o === (u.decision || "") ? "selected" : ""}>${o}</option>`).join("")}</select>`,
+      `<input data-uc="${u.id}" value="${esc(u.comment || "")}" style="width:100%" ${dis}>`]);
+  let visible = [];
+  table($("#art"), ["", "User", "Name", "Security profile", "Groups", "License", "Last login", "Findings", "Explained by", "Decision", "Comment"], rowsFn,
+    {html: [0,1,2,3,4,5,6,7,8,9,10], noSort: [0], headerHtml: locked ? {} : {0: `<input type="checkbox" id="ar_selall" title="Select all shown">`},
+     afterDraw: (box, rs) => {
+       visible = rs.map(x => (x[0].match(/data-sel="([^"]+)"/) || [])[1]).filter(Boolean);
+       const all = box.querySelector("#ar_selall");
+       if (all) { all.checked = visible.length > 0 && visible.every(id => SEL.has(id));
+         all.onchange = () => { visible.forEach(id => all.checked ? SEL.add(id) : SEL.delete(id)); $("#art").redraw(); updSel(); }; }
+     }});
+  function updSel() { if ($("#ar_selcount")) $("#ar_selcount").textContent = SEL.size; }
+  $("#art").addEventListener("change", ev => {
+    if (ev.target.dataset.sel) { ev.target.checked ? SEL.add(ev.target.dataset.sel) : SEL.delete(ev.target.dataset.sel); updSel(); return; }
+    const id = ev.target.dataset.u || ev.target.dataset.uc; if (!id || locked) return;
+    const dec = $(`select[data-u="${id}"]`).value, com = $(`input[data-uc="${id}"]`).value;
+    api(`/api/ar/review/${r.id}/decision`, {user_id: id, decision: dec, comment: com})
+      .then(() => { toast("Saved."); const u = r.users.find(x => String(x.id) === id); u.decision = dec; u.comment = com; updSign(); })
+      .catch(e => toast(e.message, true)); });
+  function updSign() { const n = r.users.filter(u => !u.decision).length;
+    $("#ar_sign").disabled = n > 0; $("#ar_signinfo").textContent = n > 0 ? `${n} user(s) still need a decision before signing.` : ""; }
+  updSign();
+  if (!locked) {
+    $("[data-bulk]").onclick = ev => guard(ev.target, async () => { await api(`/api/ar/review/${r.id}/bulk-keep`, {}); openAR(r.id); });
+    $("#ar_bclear").onclick = () => { SEL.clear(); $("#art").redraw(); updSel(); };
+    $("#ar_bapply").onclick = ev => guard(ev.target, async () => {
+      if (!SEL.size) throw new Error("Select users first (tick the boxes in the first column).");
+      const ids = [...SEL], dec = $("#ar_bdec").value, com = $("#ar_bcom").value;
+      const x = await api(`/api/ar/review/${r.id}/decision-bulk`, {user_ids: ids, decision: dec, comment: com});
+      r.users.forEach(u => { if (SEL.has(String(u.id))) { u.decision = dec; if (com) u.comment = com; } });
+      SEL.clear(); $("#art").redraw(); updSel(); updSign(); toast(`'${dec}' set for ${x.count} user(s).`);
+    });
+  }
+  $("#ar_rep").onclick = ev => guard(ev.target, async () => { const x = await api(`/api/ar/review/${r.id}/report`, {}); $("#ar_links").innerHTML = exportLinks(x.report_id); });
+  $("#ar_sign").onclick = ev => guard(ev.target, async () => { await api(`/api/ar/review/${r.id}/sign`, {password: $("#ar_pw").value, meaning: $("#ar_mean").value}); toast("Signed."); openAR(r.id); });
+}
+
+</script>
+</body>
+</html>

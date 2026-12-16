@@ -1,0 +1,74 @@
+﻿## Results
+Status,Check,Category,Severity,Count,Delta,Detail
+FAIL,Overdue workflow tasks,Workflow,High,10,0,Oldest overdue by 32 days
+FAIL,Workflows running longer than N days,Workflow,Medium,4,0,Running > 60 days
+FAIL,Documents past periodic review date,Documents,High,7,0,Effective documents with periodic_review_date__c in the past
+FAIL,Documents missing document number,Data quality,Medium,6,0,Documents where document_number__v is empty
+FAIL,Draft documents untouched for N days,Data quality,Low,13,0,Drafts unchanged for > 180 days
+FAIL,Licensed users without login for 90 days,Users,Medium,5,0,Candidates to deactivate (licence cost)
+PASS,Objects stuck in IN_DEPLOYMENT state,Configuration,High,0,0,All objects in steady state
+N/A,Components changed since last business release,Configuration,Medium,,,No business release baseline trained yet
+
+## Sample: Overdue workflow tasks
+id,workflow__sys,label__sys,owner__sys,status__sys,assigned_date__sys,due_date__sys,created_date__sys
+9002,7002,Review,110,assigned__sys,2026-11-27T23:22:13.000Z,2026-12-07T23:22:13.000Z,2026-11-25T23:22:13.000Z
+9004,7004,Approve,111,assigned__sys,2026-11-16T23:22:13.000Z,2026-11-26T23:22:13.000Z,2026-11-14T23:22:13.000Z
+9006,7000,Impact Assessment,114,assigned__sys,2026-12-03T23:22:13.000Z,2026-12-13T23:22:13.000Z,2026-12-01T23:22:13.000Z
+9007,7001,Review,102,assigned__sys,2026-11-07T23:22:13.000Z,2026-11-17T23:22:13.000Z,2026-11-05T23:22:13.000Z
+9008,7002,Review,110,assigned__sys,2026-11-02T23:22:13.000Z,2026-11-12T23:22:13.000Z,2026-10-31T23:22:13.000Z
+9010,7004,QA Approval,113,assigned__sys,2026-11-21T23:22:13.000Z,2026-12-01T23:22:13.000Z,2026-11-19T23:22:13.000Z
+9011,7005,Approve,105,assigned__sys,2026-11-02T23:22:13.000Z,2026-11-12T23:22:13.000Z,2026-10-31T23:22:13.000Z
+9013,7001,QA Approval,113,assigned__sys,2026-11-29T23:22:13.000Z,2026-12-09T23:22:13.000Z,2026-11-27T23:22:13.000Z
+9016,7004,Approve,112,assigned__sys,2026-11-27T23:22:13.000Z,2026-12-07T23:22:13.000Z,2026-11-25T23:22:13.000Z
+9017,7005,QA Approval,111,assigned__sys,2026-11-19T23:22:13.000Z,2026-11-29T23:22:13.000Z,2026-11-17T23:22:13.000Z
+
+## Sample: Workflows running longer than N days
+id,label__sys,status__sys,owner__sys,created_date__sys,due_date__sys
+7000,Change Control Approval,active__sys,113,2026-08-21T23:22:13.000Z,2026-12-09T23:22:13.000Z
+7002,Deviation Review,active__sys,111,2026-09-28T23:22:13.000Z,2026-11-28T23:22:13.000Z
+7004,Change Control Approval,active__sys,107,2026-08-25T23:22:13.000Z,2026-12-30T23:22:13.000Z
+7005,Deviation Review,active__sys,106,2026-10-05T23:22:13.000Z,2026-12-05T23:22:13.000Z
+
+## Sample: Documents past periodic review date
+id,name__v,type__v,status__v,owner__v,periodic_review_date__c,document_number__v,modified_date__v
+1,SOP-101,Work Instruction,Effective,101,2026-11-18T23:22:13.000Z,SOP-101,2026-11-30T23:22:13.000Z
+10,SOP-110,Work Instruction,Effective,108,2026-11-12T23:22:13.000Z,SOP-110,2026-02-01T23:22:13.000Z
+21,SOP-121,Form,Effective,101,2026-10-21T23:22:13.000Z,SOP-121,2026-04-08T23:22:13.000Z
+26,SOP-126,Work Instruction,Effective,109,2026-11-10T23:22:13.000Z,SOP-126,2026-06-14T23:22:13.000Z
+34,SOP-134,SOP,Effective,106,2026-10-19T23:22:13.000Z,SOP-134,2026-01-05T23:22:13.000Z
+39,SOP-139,Work Instruction,Effective,112,2026-11-27T23:22:13.000Z,SOP-139,2025-04-29T23:22:13.000Z
+41,SOP-141,Work Instruction,Effective,110,2026-11-15T23:22:13.000Z,SOP-141,2025-09-25T23:22:13.000Z
+
+## Sample: Documents missing document number
+id,name__v,type__v,status__v,owner__v,periodic_review_date__c,document_number__v,modified_date__v
+9,SOP-109,Work Instruction,Draft,101,2027-02-17T23:22:13.000Z,,2026-09-17T23:22:13.000Z
+18,SOP-118,Work Instruction,Effective,108,2027-01-08T23:22:13.000Z,,2025-12-03T23:22:13.000Z
+27,SOP-127,SOP,Effective,101,2027-05-08T23:22:13.000Z,,2026-10-05T23:22:13.000Z
+36,SOP-136,SOP,Effective,104,,,2025-10-11T23:22:13.000Z
+45,SOP-145,SOP,Draft,113,2026-12-09T23:22:13.000Z,,2026-07-08T23:22:13.000Z
+54,SOP-154,Work Instruction,Effective,109,2027-02-19T23:22:13.000Z,,2026-09-09T23:22:13.000Z
+
+## Sample: Draft documents untouched for N days
+id,name__v,type__v,status__v,owner__v,periodic_review_date__c,document_number__v,modified_date__v
+2,SOP-102,Work Instruction,Draft,101,2026-11-14T23:22:13.000Z,SOP-102,2024-09-27T23:22:13.000Z
+11,SOP-111,Form,Draft,102,2026-10-21T23:22:13.000Z,SOP-111,2024-12-20T23:22:13.000Z
+14,SOP-114,Work Instruction,Draft,112,2027-03-01T23:22:13.000Z,SOP-114,2024-11-24T23:22:13.000Z
+24,SOP-124,Work Instruction,Draft,107,,SOP-124,2024-12-07T23:22:13.000Z
+30,SOP-130,Work Instruction,Draft,105,2027-03-19T23:22:13.000Z,SOP-130,2024-11-17T23:22:13.000Z
+31,SOP-131,Form,Draft,108,2027-04-21T23:22:13.000Z,SOP-131,2025-04-18T23:22:13.000Z
+32,SOP-132,Work Instruction,Draft,112,,SOP-132,2025-06-03T23:22:13.000Z
+38,SOP-138,SOP,Draft,114,2027-05-14T23:22:13.000Z,SOP-138,2024-12-27T23:22:13.000Z
+42,SOP-142,Form,Draft,104,2027-03-13T23:22:13.000Z,SOP-142,2026-03-22T23:22:13.000Z
+46,SOP-146,SOP,Draft,108,2027-06-10T23:22:13.000Z,SOP-146,2026-01-27T23:22:13.000Z
+51,SOP-151,Work Instruction,Draft,102,2027-02-19T23:22:13.000Z,SOP-151,2025-12-15T23:22:13.000Z
+57,SOP-157,SOP,Draft,104,2027-05-08T23:22:13.000Z,SOP-157,2025-11-28T23:22:13.000Z
+60,SOP-160,Work Instruction,Draft,102,,SOP-160,2024-07-30T23:22:13.000Z
+
+## Sample: Licensed users without login for 90 days
+id,user_name__v,user_first_name__v,user_last_name__v,user_email__v,security_profile__v,active__v,user_locale__v,license_type__v,last_login__v,created_date__v,is_domain_admin__v,user_title__v,federated_id__v
+104,dana.fischer@pharma-demo.example,Dana,Fischer,dana.fischer@pharma-demo.example,document_user__v,True,de_DE,full__v,2026-07-27T23:22:13.000Z,2025-10-20T23:22:13.000Z,False,,
+106,fatima.becker@pharma-demo.example,Fatima,Becker,fatima.becker@pharma-demo.example,read_only_user__v,True,de_DE,read_only__v,,2025-11-29T23:22:13.000Z,False,QA,
+111,kai.klein@pharma-demo.example,Kai,Klein,kai.klein@pharma-demo.example,document_user__v,True,de_DE,full__v,2026-09-10T23:22:13.000Z,2026-03-09T23:22:13.000Z,False,,
+112,lena.wolf@pharma-demo.example,Lena,Wolf,lena.wolf@pharma-demo.example,read_only_user__v,True,de_DE,read_only__v,,2026-03-29T23:22:13.000Z,False,QA,
+115,auditor.ext@pharma-demo.example,Auditor,Ext,auditor.ext@pharma-demo.example,external_user__c,True,de_DE,full__v,2026-05-28T23:22:13.000Z,2026-05-28T23:22:13.000Z,False,QA,
+

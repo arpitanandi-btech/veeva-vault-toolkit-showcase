@@ -1,0 +1,29 @@
+﻿## Feature assessment
+Impact,Feature,Application,Enablement,Areas,GxP relevant,Matched in vault,Recommended action,Interacts with business change,Decision,Comment,Decided by
+High,Workflow Task Reassignment by Delegated Users,Workflow,Auto-on,"Workflow, Objects",Yes,Object: Change Control; Object: Deviation; Area: Workflow (2 Objectworkflow),"Auto-on: regression test the matched areas, update work instructions / training, inform users before go-live.",,Enable,Owner: QA systems - enable in 26R3 window,anna.schmidt@pharma-demo.example
+High,Periodic Review Reminder Notifications,Platform,Auto-on,"Lifecycle, Documents, UI",Yes,"Doclifecycle: Controlled Document Lifecycle; Doctype: Work Instruction; Area: Lifecycle (2 Objectlifecycle, 2 Doclifecycle); Area: Documents (5 Doctype, 2 Doclifecycle)","Auto-on: regression test the matched areas, update work instructions / training, inform users before go-live.",,Defer,Wait for QA process update (Q1 2027),anna.schmidt@pharma-demo.example
+High,Security Profile Usage Report,Platform,Auto-on,"Security, Reporting",Yes,"Area: Security (6 Securityprofile, 3 Permissionset); Area: Reporting (2 Report)","Auto-on: regression test the matched areas, update work instructions / training, inform users before go-live.",,N/A - auto-on accepted,Regression test in sandbox before go-live,anna.schmidt@pharma-demo.example
+High,Vault Loader Extract Includes Audit Fields,Vault Loader,Auto-on,"Objects, Integration, Audit & Compliance",Yes,,"Auto-on: regression test the matched areas, update work instructions / training, inform users before go-live.",,,,
+High,Login Audit Trail Includes Geolocation Country,Platform,Auto-on,Audit & Compliance,Yes,Object: Country,"Auto-on: regression test the matched areas, update work instructions / training, inform users before go-live.",,,,
+Medium,Lifecycle State Entry Criteria for Related Records,Platform,Admin Checkbox,"Lifecycle, Objects",Yes,"Object: Change Control; Area: Lifecycle (2 Objectlifecycle, 2 Doclifecycle)","Decide whether to enable; if enabled, raise a change request, configure, validate (OQ/UAT) and train users.",,,,
+Medium,Required Verdict Reason for QA Approval Tasks,Workflow,Configuration,"Workflow, Audit & Compliance",Yes,Area: Workflow (2 Objectworkflow),"Decide whether to enable; if enabled, raise a change request, configure, validate (OQ/UAT) and train users.",,,,
+Not applicable,Training Assignment Due Date Rules,Training,Configuration,Documents,Yes,"Object: Training Requirement; Area: Documents (5 Doctype, 2 Doclifecycle)",No action - application not licensed in this vault.,,,,
+Not applicable,Clinical Study Milestone Templates,Clinical,Configuration,General,No,,No action - application not licensed in this vault.,,,,
+Not applicable,PromoMats Claims Library Linking,PromoMats,Configuration,General,No,,No action - application not licensed in this vault.,,,,
+
+## Regression test scope
+Component,Kind,Features,Highest impact
+Object: Change Control,Object,"Workflow Task Reassignment by Delegated Users
+Lifecycle State Entry Criteria for Related Records",High
+Area: Workflow (2 Objectworkflow),Area,"Workflow Task Reassignment by Delegated Users
+Required Verdict Reason for QA Approval Tasks",High
+"Area: Lifecycle (2 Objectlifecycle, 2 Doclifecycle)",Area,"Periodic Review Reminder Notifications
+Lifecycle State Entry Criteria for Related Records",High
+Object: Deviation,Object,Workflow Task Reassignment by Delegated Users,High
+Doclifecycle: Controlled Document Lifecycle,Doclifecycle,Periodic Review Reminder Notifications,High
+Doctype: Work Instruction,Doctype,Periodic Review Reminder Notifications,High
+"Area: Documents (5 Doctype, 2 Doclifecycle)",Area,Periodic Review Reminder Notifications,High
+"Area: Security (6 Securityprofile, 3 Permissionset)",Area,Security Profile Usage Report,High
+Area: Reporting (2 Report),Area,Security Profile Usage Report,High
+Object: Country,Object,Login Audit Trail Includes Geolocation Country,High
+

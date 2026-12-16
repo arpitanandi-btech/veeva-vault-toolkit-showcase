@@ -1,0 +1,37 @@
+﻿## Findings requiring action
+User,Name,Security profile,Groups,License,Last login,Findings,Explained by,Decision,Comment,Decided by
+anna.schmidt@pharma-demo.example,Anna Schmidt,System Admin,"QA Approvers, Administrators",full__v,2026-12-12T23:22:13.000Z,"Privileged | Delete rights on 7 objects: product__v, country__v, change_control__c, training_requirement__c, deviation__c, user__sys…",,Keep,Confirmed by line manager,anna.schmidt@pharma-demo.example
+ben.mueller@pharma-demo.example,Ben Mueller,Business Admin,,full__v,2026-12-09T23:22:13.000Z,Privileged | Delete rights on 0 objects,,Investigate,Privileged access - confirm with system owner,anna.schmidt@pharma-demo.example
+dana.fischer@pharma-demo.example,Dana Fischer,Document User,QA Approvers,full__v,2026-07-27T23:22:13.000Z,Inactive 140d | Delete rights on 0 objects,,Disable user,No login for more than 90 days - licence released,anna.schmidt@pharma-demo.example
+fatima.becker@pharma-demo.example,Fatima Becker,Read Only User,,read_only__v,never,Never logged in | Delete rights on 0 objects,,Investigate,Privileged access - confirm with system owner,anna.schmidt@pharma-demo.example
+hanna.schulz@pharma-demo.example,Hanna Schulz,Vault Owner,,full__v,2026-12-07T23:22:13.000Z,"Privileged | Delete rights on 7 objects: product__v, country__v, change_control__c, training_requirement__c, deviation__c, user__sys…",,Investigate,Privileged access - confirm with system owner,anna.schmidt@pharma-demo.example
+ivan.koch@pharma-demo.example,Ivan Koch,Document User,,full__v,2025-11-09T23:22:13.000Z,Disabled but licensed | Delete rights on 0 objects,,Investigate,Privileged access - confirm with system owner,anna.schmidt@pharma-demo.example
+julia.richter@pharma-demo.example,Julia Richter,Business Admin,QA Approvers,full__v,2026-12-02T23:22:13.000Z,Privileged | Delete rights on 0 objects,,Investigate,Privileged access - confirm with system owner,anna.schmidt@pharma-demo.example
+kai.klein@pharma-demo.example,Kai Klein,Document User,Document Authors,full__v,2026-09-10T23:22:13.000Z,Inactive 95d | Delete rights on 0 objects,,Disable user,No login for more than 90 days - licence released,anna.schmidt@pharma-demo.example
+lena.wolf@pharma-demo.example,Lena Wolf,Read Only User,,read_only__v,never,Never logged in | Delete rights on 0 objects,,Investigate,Privileged access - confirm with system owner,anna.schmidt@pharma-demo.example
+marc.neumann@pharma-demo.example,Marc Neumann,System Admin,Administrators,full__v,2026-12-13T23:22:13.000Z,"Privileged | Delete rights on 7 objects: product__v, country__v, change_control__c, training_requirement__c, deviation__c, user__sys…",,Investigate,Privileged access - confirm with system owner,anna.schmidt@pharma-demo.example
+auditor.ext@pharma-demo.example,Auditor Ext,External Auditor,,full__v,2026-05-28T23:22:13.000Z,Inactive 200d | Delete rights on 0 objects,,Disable user,No login for more than 90 days - licence released,anna.schmidt@pharma-demo.example
+integration.user@pharma-demo.example,Integration User,System Admin,Administrators,full__v,2026-12-14T23:22:13.000Z,"Privileged; Service / shared account | Delete rights on 7 objects: product__v, country__v, change_control__c, training_requirement__c, deviation__c, user__sys…",,Investigate,Privileged access - confirm with system owner,anna.schmidt@pharma-demo.example
+
+## All users
+User,Name,Security profile,Groups,License,Last login,Findings,Explained by,Decision,Comment,Decided by
+anna.schmidt@pharma-demo.example,Anna Schmidt,System Admin,"QA Approvers, Administrators",full__v,2026-12-12T23:22:13.000Z,"Privileged | Delete rights on 7 objects: product__v, country__v, change_control__c, training_requirement__c, deviation__c, user__sys…",,Keep,Confirmed by line manager,anna.schmidt@pharma-demo.example
+ben.mueller@pharma-demo.example,Ben Mueller,Business Admin,,full__v,2026-12-09T23:22:13.000Z,Privileged | Delete rights on 0 objects,,Investigate,Privileged access - confirm with system owner,anna.schmidt@pharma-demo.example
+chris.weber@pharma-demo.example,Chris Weber,Document User,Document Authors,full__v,2026-12-13T23:22:13.000Z,,,Keep,,anna.schmidt@pharma-demo.example
+dana.fischer@pharma-demo.example,Dana Fischer,Document User,QA Approvers,full__v,2026-07-27T23:22:13.000Z,Inactive 140d | Delete rights on 0 objects,,Disable user,No login for more than 90 days - licence released,anna.schmidt@pharma-demo.example
+erik.wagner@pharma-demo.example,Erik Wagner,Document User,Document Authors,full__v,2026-11-14T23:22:13.000Z,,,Keep,,anna.schmidt@pharma-demo.example
+fatima.becker@pharma-demo.example,Fatima Becker,Read Only User,,read_only__v,never,Never logged in | Delete rights on 0 objects,,Investigate,Privileged access - confirm with system owner,anna.schmidt@pharma-demo.example
+georg.hoffmann@pharma-demo.example,Georg Hoffmann,Document User,Document Authors,full__v,2026-12-11T23:22:13.000Z,,,Keep,,anna.schmidt@pharma-demo.example
+hanna.schulz@pharma-demo.example,Hanna Schulz,Vault Owner,,full__v,2026-12-07T23:22:13.000Z,"Privileged | Delete rights on 7 objects: product__v, country__v, change_control__c, training_requirement__c, deviation__c, user__sys…",,Investigate,Privileged access - confirm with system owner,anna.schmidt@pharma-demo.example
+ivan.koch@pharma-demo.example,Ivan Koch,Document User,,full__v,2025-11-09T23:22:13.000Z,Disabled but licensed | Delete rights on 0 objects,,Investigate,Privileged access - confirm with system owner,anna.schmidt@pharma-demo.example
+julia.richter@pharma-demo.example,Julia Richter,Business Admin,QA Approvers,full__v,2026-12-02T23:22:13.000Z,Privileged | Delete rights on 0 objects,,Investigate,Privileged access - confirm with system owner,anna.schmidt@pharma-demo.example
+kai.klein@pharma-demo.example,Kai Klein,Document User,Document Authors,full__v,2026-09-10T23:22:13.000Z,Inactive 95d | Delete rights on 0 objects,,Disable user,No login for more than 90 days - licence released,anna.schmidt@pharma-demo.example
+lena.wolf@pharma-demo.example,Lena Wolf,Read Only User,,read_only__v,never,Never logged in | Delete rights on 0 objects,,Investigate,Privileged access - confirm with system owner,anna.schmidt@pharma-demo.example
+marc.neumann@pharma-demo.example,Marc Neumann,System Admin,Administrators,full__v,2026-12-13T23:22:13.000Z,"Privileged | Delete rights on 7 objects: product__v, country__v, change_control__c, training_requirement__c, deviation__c, user__sys…",,Investigate,Privileged access - confirm with system owner,anna.schmidt@pharma-demo.example
+nora.braun@pharma-demo.example,Nora Braun,Document User,Document Authors,full__v,2026-10-15T23:22:13.000Z,,,Keep,,anna.schmidt@pharma-demo.example
+auditor.ext@pharma-demo.example,Auditor Ext,External Auditor,,full__v,2026-05-28T23:22:13.000Z,Inactive 200d | Delete rights on 0 objects,,Disable user,No login for more than 90 days - licence released,anna.schmidt@pharma-demo.example
+integration.user@pharma-demo.example,Integration User,System Admin,Administrators,full__v,2026-12-14T23:22:13.000Z,"Privileged; Service / shared account | Delete rights on 7 objects: product__v, country__v, change_control__c, training_requirement__c, deviation__c, user__sys…",,Investigate,Privileged access - confirm with system owner,anna.schmidt@pharma-demo.example
+
+## Veeva release changes affecting access
+Release,Feature
+

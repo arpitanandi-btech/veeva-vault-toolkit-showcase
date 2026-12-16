@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo · Release Impact</title>
+<link rel="stylesheet" href="../assets/core.css"><style>
+.demo-banner{background:#fff8d6;border:1px solid #f0c400;border-radius:8px;padding:8px 12px;margin:0 0 16px;font-size:13px;color:#3a3a3a}
+.demo-banner a{margin-left:8px;color:#111;font-weight:600}
+</style>
+<link rel="icon" href="../../favicon.svg">
+<style>:root{--accent:#6b46c1}</style>
+</head>
+<body>
+<aside class="side">
+  <div class="brand">
+    <div class="logo">AN</div>
+    <div><div class="pname">Release Impact</div><div class="ptag">Veeva release impact & regression scope</div></div>
+  </div>
+  <nav>
+    <button class="tab" data-tab="connect">Connect</button>
+    <button class='tab' data-tab='assess'>Impact Assessment</button><button class='tab' data-tab='scope'>Regression Scope</button>
+    <div class="navsep"></div>
+    <button class="tab" data-tab="training">Release Training</button>
+    <button class="tab" data-tab="auditlog">Tool Audit Log</button>
+    
+  </nav>
+  <div class="conn" id="connBadge"><span class="dot"></span><span id="connText">Not connected</span></div>
+  <div class="ver">Vault Toolkit · Arpita Nandi 1.2.0</div>
+</aside>
+
+<main>
+  <section class="panel" id="tab-connect">
+    <h1>Connect to Vault</h1>
+    <p class="muted">Credentials go straight to your vault's <code>/api/{version}/auth</code> endpoint. The password is never stored; only the session ID is held in memory while this tool runs.</p>
+    <div class="card narrow">
+      <label>Vault URL<input id="c_url" placeholder="https://yourcompany-dev.veevavault.com"></label>
+      <div class="seg" id="c_mode">
+        <button class="on" data-v="password">User name &amp; password</button>
+        <button data-v="token">API access token</button>
+      </div>
+      <div id="c_pw">
+        <label>User name<input id="c_user" autocomplete="username" placeholder="firstname.lastname@company.com"></label>
+        <label>Password<input id="c_pass" type="password" autocomplete="current-password"></label>
+      </div>
+      <div id="c_tok" hidden><label>API access token / session ID<input id="c_token" type="password" placeholder="veeva-vault-..."></label></div>
+      <details><summary>Advanced</summary>
+        <label>API version<input id="c_ver" value="v26.2"></label>
+        <label class="chk"><input type="checkbox" id="c_insecure"> Skip TLS certificate check (test servers only)</label>
+      </details>
+      <div class="row"><button class="primary" id="c_go">Connect</button><button id="c_out" class="ghost" hidden>Disconnect</button></div>
+      <div id="c_info" class="info"></div>
+    </div>
+    <div class="card narrow tip"><b>Tip:</b> Use a dedicated read-only integration user with API access. Every product in the suite only <i>reads</i> from Vault.</div>
+  </section>
+
+  <section class='panel' id='tab-assess'>
+<h1>Release Impact Assessment</h1>
+<p class="muted">Pick a trained Veeva release. Each feature is matched against the connected vault's real configuration (objects, document types, workflows, lifecycles, security) and rated High / Medium / Low with a recommended action and regression scope.</p>
+<div class="card"><div class="row">
+<label style="flex:1">Veeva release (trained)<select id="r_rel"></select></label>
+<label style="flex:1">Assessment name<input id="r_name" placeholder="26R3 impact - QualityDocs PROD"></label></div>
+<label>Applications licensed in this vault</label><div class="chips" id="r_apps"></div>
+<label class="chk"><input type="checkbox" id="r_live" checked> Read configuration live from the connected vault (otherwise use latest trained snapshot)</label>
+<button class="primary" id="r_go">Run assessment</button><pre class="log" id="r_log" hidden></pre></div>
+<div class="card"><h3>Saved assessments</h3><div id="r_list"></div></div>
+<div id="r_out"></div></section><section class='panel' id='tab-scope'>
+<h1>Regression Test Scope</h1>
+<p class="muted">Everything in the vault that High and Medium features touch, grouped by component, from the assessment opened last. Hand this to TestGen or your test team.</p>
+<div id="sc_out" class="muted">Open an assessment first.</div></section>
+
+  <section class="panel" id="tab-training">
+    <h1>Release Training</h1>
+    <p class="muted" id="t_help"></p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Train a new release</h3>
+        <div class="seg" id="t_kind">
+          <button class="on" data-v="technical">Technical release (Veeva)</button>
+          <button data-v="business">Business release (ours)</button>
+        </div>
+        <label>Release label<input id="t_label" placeholder="26R3"></label>
+        <div id="t_tech">
+          <label>Release notes / RIA URLs (one per line)<textarea id="t_urls" rows="3" placeholder="https://rn.veevavault.help/en/gr/..."></textarea></label>
+          <label>…or paste release notes text<textarea id="t_text" rows="5"></textarea></label>
+        </div>
+        <div id="t_bus" hidden>
+          <div class="row2"><label>Deployment window start<input id="t_ws" type="datetime-local"></label>
+          <label>Deployment window end<input id="t_we" type="datetime-local"></label></div>
+          <label>Change list (CSV with id,title,description, or one change per line)<textarea id="t_changes" rows="6" placeholder="QD-101: New SOP document type with periodic review&#10;QD-102: Add QA approval step to Change Control workflow"></textarea></label>
+        </div>
+        <label>Files (.html, .txt, .md, .csv, .xlsx RIA)<input id="t_files" type="file" multiple></label>
+        <label class="chk"><input type="checkbox" id="t_snap" checked> Take a configuration snapshot of the connected vault</label>
+        <label>Snapshot scope<select id="t_scope"><option value="all">All objects (complete)</option><option value="custom">Custom objects only (faster)</option><option value="none">Components only (fastest)</option></select></label>
+        <label>Notes<input id="t_notes" placeholder="Optional"></label>
+        <button class="primary" id="t_go">Train</button>
+        <pre class="log" id="t_log" hidden></pre>
+      </div>
+      <div class="card">
+        <h3>Trained releases</h3>
+        <div id="t_list" class="muted">Loading…</div>
+        <div id="t_detail"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-auditlog">
+    <h1>Tool Audit Log</h1>
+    <p class="muted">Every connection, run, export, training and sign-off in this tool. Entries are hash-chained so any edit to the log file is detected.</p>
+    <div id="a_integrity"></div>
+    <div id="a_table"></div>
+  </section>
+
+  <section class="panel" id="tab-settings">
+    <h1>Settings</h1>
+    <div class="card narrow">
+      <h3>AI provider</h3>
+      <p class="muted">Choose <b>None</b> to generate with built-in rules only, so no data leaves this computer. A local OpenAI-compatible model server also keeps data on-premises.</p>
+      <label>Provider<select id="s_provider"><option value="none">None (rule-based, offline)</option><option value="anthropic">Anthropic Claude</option><option value="openai">OpenAI-compatible (OpenAI, Azure, local server)</option><option value="vaultai">Vault AI (the customer's own vault - no external LLM)</option></select></label>
+      <div id="s_vaultai" hidden>
+        <p class="muted">Uses the TestGen custom agent configured in the connected vault (see SETUP_VAULT_AI.md). The model is whatever the vault's Vault AI Settings use.</p>
+        <div class="row2"><label>Agent name<input id="s_va_agent" placeholder="testgen_agent__c"></label><label>Action name<input id="s_va_action" placeholder="generate_test_scripts__c"></label></div>
+        <div class="row2"><label>Mode<select id="s_va_mode"><option value="record">Request record (recommended, full audit trail in Vault)</option><option value="chat">Chat message (no request object)</option></select></label>
+        <label>Request object<input id="s_va_object" placeholder="testgen_request__c"></label></div>
+      </div>
+      <div id="s_ext"><label>Model<input id="s_model" placeholder="claude-sonnet-5-5 / gpt-4o / llama3"></label>
+      <label>Base URL (optional)<input id="s_base" placeholder="https://api.anthropic.com or http://localhost:11434/v1"></label>
+      <label>API key<input id="s_key" type="password" placeholder="leave empty to use environment variable"></label></div>
+      <div class="row"><button class="primary" id="s_save">Save</button><button id="s_check">Check setup</button></div>
+      <div id="s_checkout" class="info"></div>
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="data.js"></script>
+<script src="../assets/demo-shim.js"></script>
+<script src="../assets/core.js"></script>
+<script>
+
+const APPS = ["Platform", "Vault Platform", "RIM", "Registrations", "Submissions", "Submissions Publishing", "Submissions Archive", "QualityDocs", "QMS", "Quality", "Training", "Station Manager", "LIMS", "Validation Management", "Batch Release", "Clinical", "eTMF", "CTMS", "Study Startup", "Site Connect", "Safety", "SafetyDocs", "PromoMats", "MedComms", "Medical", "CRM", "RegulatoryOne", "QualityOne", "Product Surveillance", "Vault Loader", "Vault API", "Vault Java SDK", "MDL", "VQL", "Direct Data API", "Veeva AI", "Vault Mobile", "Workflow", "Reporting", "Dashboards"];
+let CUR = null;
+$("#r_apps").innerHTML = APPS.map(a => `<label class="chk" style="margin:0 10px 0 0"><input type="checkbox" value="${esc(a)}" ${["Platform","Vault Platform"].includes(a) ? "checked" : ""}> ${esc(a)}</label>`).join("");
+async function loadRI() {
+  const k = await api("/api/knowledge");
+  const tech = k.releases.filter(r => r.kind === "technical" && r.active);
+  fillSelect($("#r_rel"), tech, {value: r => r.id, label: r => `${r.label} (${r.item_count} features)`, placeholder: tech.length ? null : "Train a technical release first"});
+  const l = await api("/api/ri/assessments");
+  table($("#r_list"), ["Name", "Release", "Vault", "Created", "High", "Medium", "Decided", ""],
+    l.assessments.map(a => [a.name, a.release, a.vault, a.created, a.high, a.medium, `${a.decided}/${a.total}`, `<button class="small" data-open="${esc(a.id)}">Open</button>`]),
+    {html: [7], filter: false, empty: "No assessments yet."});
+  $$("[data-open]").forEach(b => b.onclick = () => guard(b, () => openAssessment(b.dataset.open)));
+}
+Kit.onTab.assess = () => loadRI().catch(e => toast(e.message, true));
+Kit.onConnect.push(v => { for (const cb of $$("#r_apps input")) if ((v.vault_name || "").toLowerCase().includes(cb.value.toLowerCase())) cb.checked = true; });
+$("#r_go").onclick = e => guard(e.target, async () => {
+  if ($("#r_live").checked && !requireConn()) return;
+  const a = await runJob("/api/ri/assess", {release_id: $("#r_rel").value, name: $("#r_name").value, live: $("#r_live").checked,
+    applications: $$("#r_apps input:checked").map(x => x.value)}, $("#r_log"));
+  await loadRI(); await openAssessment(a.id);
+});
+async function openAssessment(id) {
+  CUR = await api(`/api/ri/assessment/${id}`);
+  const a = CUR, c = a.counts;
+  $("#r_out").innerHTML = `<div class="card"><h3>${esc(a.name)}</h3><div id="rk"></div><div class="flex"><div id="rc1"></div><div id="rc2"></div></div>
+   <div class="row"><button id="r_rep" class="primary">Build report</button><span id="r_links"></span></div><div id="rt"></div></div>`;
+  kpis($("#rk"), [[c.High || 0, "High impact", "bad"], [c.Medium || 0, "Medium", "warn"], [c.Low || 0, "Low", "ok"], [c["Not applicable"] || 0, "Not applicable", ""], [a.features.filter(f => f.decision).length + "/" + a.features.length, "Decisions made", ""]]);
+  const byArea = {}; a.features.filter(f => f.impact !== "Not applicable").forEach(f => f.areas.forEach(x => byArea[x] = (byArea[x] || 0) + 1));
+  barChart($("#rc1"), Object.entries(byArea).sort((x, y) => y[1] - x[1]).slice(0, 10), "Relevant features by area");
+  const byEn = {}; a.features.filter(f => f.impact !== "Not applicable").forEach(f => byEn[f.enablement] = (byEn[f.enablement] || 0) + 1);
+  barChart($("#rc2"), Object.entries(byEn), "Relevant features by enablement");
+  const opts = ["", "Enable", "Do not enable", "Defer", "N/A - auto-on accepted"];
+  table($("#rt"), ["Impact", "Feature", "App", "Enablement", "Matched in your vault", "Recommended action", "Interacts with", "Decision"],
+    a.features.map(f => [`${pill(f.impact, f.impact.toLowerCase().split(" ")[0])}<br><span class="muted">${f.score}</span>`, `<b>${esc(f.title)}</b><br><span class="muted">${esc(f.description.slice(0, 220))}</span>`,
+      esc(f.application), esc(f.enablement), esc(f.matches.join(", ")), esc(f.action), esc(f.interacts || ""),
+      `<select data-f="${esc(f.id)}">${opts.map(o => `<option ${o === (f.decision || "") ? "selected" : ""}>${esc(o)}</option>`).join("")}</select><input data-c="${esc(f.id)}" placeholder="comment / owner" value="${esc(f.comment || "")}" style="margin-top:4px;width:100%">`]),
+    {html: [0, 1, 2, 3, 4, 5, 6, 7]});
+  $("#rt").addEventListener("change", ev => {
+    const id = ev.target.dataset.f || ev.target.dataset.c; if (!id) return;
+    const sel = $(`select[data-f="${id}"]`), com = $(`input[data-c="${id}"]`);
+    api(`/api/ri/assessment/${a.id}/decision`, {feature_id: id, decision: sel.value, comment: com.value}).then(() => toast("Saved.")).catch(e => toast(e.message, true));
+  });
+  $("#r_rep").onclick = ev => guard(ev.target, async () => { const r = await api(`/api/ri/assessment/${a.id}/report`, {}); $("#r_links").innerHTML = exportLinks(r.report_id); });
+  renderScope();
+}
+function renderScope() {
+  if (!CUR) return;
+  const rows = CUR.scope.map(s => [s.component, s.kind, s.features.length, s.features.join("\n"), s.max_impact]);
+  $("#sc_out").innerHTML = `<p>${esc(CUR.name)}</p><div></div>`;
+  table($("#sc_out div"), ["Component to regression test", "Kind", "# features", "Features", "Highest impact"], rows);
+}
+Kit.onTab.scope = renderScope;
+
+</script>
+</body>
+</html>
